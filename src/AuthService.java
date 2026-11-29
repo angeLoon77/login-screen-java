@@ -12,7 +12,7 @@ public class AuthService {
 
     public void register(String email, String password) {
         if (repository.findByEmail(email) != null) {
-            throw new IllegalArgumentException("this email is already being used");
+            throw new IllegalArgumentException("This email is already being used");
         }
         if (password == null || password.length() < 6) {
             throw new IllegalArgumentException("Password is less than 6 characters");
@@ -28,10 +28,10 @@ public class AuthService {
             throw new IllegalArgumentException("User does not exist");
         }
         if (hashedPassword == null) {
-            throw new IllegalArgumentException("password invalid");
+            throw new IllegalArgumentException("Invalid password");
         }
         if (!hashedPassword.equals(user.password())) {
-            throw new IllegalArgumentException("wrong password");
+            throw new IllegalArgumentException("Wrong password");
         }
         return user;
     }

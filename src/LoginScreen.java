@@ -14,12 +14,36 @@ private void initUI(){
     var emailField = new JTextField();
     var passField = new JPasswordField();
     var loginButton = new JButton("Sign-in");
+    var registerButton = new JButton("Sign-Up");
     var statusLabel = new JLabel("");
+    loginButton.addActionListener(e ->{
+        var email = emailField.getText();
+        var password = new String(passField.getPassword());
+        try {authService.login(email, password);
+            statusLabel.setText("Sign-in Completed Successfully!");
+            statusLabel.setForeground(new Color(0, 128, 0));}
+        catch (IllegalArgumentException ex)
+        {statusLabel.setText(ex.getMessage());
+        statusLabel.setForeground(Color.RED);}});
+    registerButton.addActionListener(e -> {
+        var email = emailField.getText();
+        var password = new String(passField.getPassword());
+        try {
+            authService.register(email, password);
+            statusLabel.setText("Sign-Up Completed Successfully");
+            statusLabel.setForeground(new Color(0, 128, 0));
+        } catch (IllegalArgumentException ex) {
+            statusLabel.setText(ex.getMessage());
+            statusLabel.setForeground(Color.RED);
+        }
+    });
+
     panel.add(new JLabel("Email: "));
     panel.add(emailField);
     panel.add(new JLabel("Password: "));
     panel.add(passField);
     panel.add(loginButton);
+    panel.add(registerButton);
     panel.add(statusLabel);
     frame.add(panel);
     frame.setSize(350, 300);
